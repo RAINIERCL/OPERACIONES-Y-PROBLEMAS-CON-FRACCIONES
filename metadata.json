@@ -1,0 +1,8 @@
+{
+  "name": "OPERACIONES CON FRACCINES V6",
+  "description": "Una aplicación táctil e interactiva para estudiantes de secundaria para aprender factorización y MCM con la ayuda de IA avanzada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

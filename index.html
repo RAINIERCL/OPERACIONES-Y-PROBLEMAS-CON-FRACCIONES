@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MathGenius</title>
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('mathgenius_theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Roboto+Mono:wght@400;700&family=STIX+Two+Text:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Fredoka', 'sans-serif'],
+              mono: ['Roboto Mono', 'monospace'],
+              math: ['"STIX Two Text"', '"Cambria Math"', '"Times New Roman"', 'Georgia', 'serif'],
+            },
+            colors: {
+              primary: '#6366f1',
+              secondary: '#ec4899',
+              accent: '#8b5cf6',
+              background: 'rgb(var(--bg-rgb) / <alpha-value>)',
+              surface: 'rgb(var(--surface-rgb) / <alpha-value>)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg-rgb: 15 23 42;
+        --surface-rgb: 30 41 59;
+      }
+
+      html.light-mode {
+        --bg-rgb: 241 245 249;
+        --surface-rgb: 255 255 255;
+      }
+
+      body {
+        background-color: rgb(var(--bg-rgb));
+        color: #ffffff;
+        overscroll-behavior: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      html.light-mode body {
+        color: #0f172a;
+      }
+
+      /* High-contrast light-mode surface, border & text adaptations */
+      html.light-mode .text-white:not(.bg-primary):not(.bg-secondary):not(.bg-purple-600):not(.bg-purple-500):not(.bg-green-600):not(.bg-green-500):not(.bg-emerald-600):not(.bg-orange-500):not(.bg-orange-600):not(.bg-red-500):not(.bg-red-600):not(.bg-indigo-600):not(.bg-blue-600):not(.bg-blue-500):not(.bg-slate-500):not(.bg-yellow-500):not(.bg-gradient-to-r):not(.bg-gradient-to-br):not(.bg-slate-900):not(.bg-slate-800),
+      html.light-mode .text-white\/95,
+      html.light-mode .text-white\/75 {
+        color: #0f172a;
+      }
+
+      /* Keep text inside vibrant gradient/solid buttons, tokens and dark modal chips crisp white */
+      html.light-mode .bg-gradient-to-r .text-white,
+      html.light-mode .bg-gradient-to-br .text-white,
+      html.light-mode .bg-primary .text-white,
+      html.light-mode .bg-secondary .text-white,
+      html.light-mode .bg-purple-600 .text-white,
+      html.light-mode .bg-purple-500 .text-white,
+      html.light-mode .bg-green-600 .text-white,
+      html.light-mode .bg-green-500 .text-white,
+      html.light-mode .bg-emerald-600 .text-white,
+      html.light-mode .bg-orange-500 .text-white,
+      html.light-mode .bg-orange-600 .text-white,
+      html.light-mode .bg-red-500 .text-white,
+      html.light-mode .bg-red-600 .text-white,
+      html.light-mode .bg-blue-500 .text-white,
+      html.light-mode .bg-slate-500 .text-white,
+      html.light-mode .bg-yellow-500 .text-white,
+      html.light-mode .bg-indigo-600 .text-white,
+      html.light-mode .bg-slate-950\/85 .text-white,
+      html.light-mode .bg-slate-900\/95.text-white,
+      html.light-mode .bg-slate-900\/90.text-white,
+      html.light-mode .bg-slate-900\/85.text-white,
+      html.light-mode .bg-slate-900\/80.text-white,
+      html.light-mode .bg-black\/90 > *,
+      html.light-mode .bg-black\/80 > * {
+        color: inherit;
+      }
+
+      html.light-mode .bg-gradient-to-r .text-white,
+      html.light-mode .bg-gradient-to-br .text-white,
+      html.light-mode .bg-primary,
+      html.light-mode .bg-secondary,
+      html.light-mode .bg-purple-600,
+      html.light-mode .bg-green-600,
+      html.light-mode .bg-emerald-600,
+      html.light-mode .bg-orange-500,
+      html.light-mode .bg-red-500,
+      html.light-mode .bg-red-600,
+      html.light-mode .bg-indigo-600 {
+        color: #ffffff;
+      }
+
+      /* Neutral text legibility in light mode */
+      html.light-mode .text-gray-200 { color: #1e293b; }
+      html.light-mode .text-gray-300 { color: #334155; }
+      html.light-mode .text-gray-400 { color: #475569; }
+      html.light-mode .text-gray-500 { color: #64748b; }
+      html.light-mode .text-gray-600 { color: #475569; }
+
+      /* Colored accent text tuned for readability on white/light backgrounds */
+      html.light-mode .text-yellow-400 { color: #b45309; }
+      html.light-mode .text-yellow-200 { color: #92400e; }
+      html.light-mode .text-cyan-300 { color: #0e7490; }
+      html.light-mode .text-cyan-200 { color: #0e7490; }
+      html.light-mode .text-cyan-100 { color: #155e75; }
+      html.light-mode .text-cyan-50 { color: #164e63; }
+      html.light-mode .text-green-400 { color: #15803d; }
+      html.light-mode .text-red-400 { color: #b91c1c; }
+      html.light-mode .text-purple-400 { color: #7e22ce; }
+      html.light-mode .text-indigo-200 { color: #3730a3; }
+      html.light-mode .text-pink-100 { color: #9d174d; }
+      html.light-mode .text-pink-200 { color: #9d174d; }
+
+      /* Preserve bright accents on dark overlays/badges */
+      html.light-mode .bg-slate-950\/85 .text-yellow-300 { color: #fde047; }
+      html.light-mode .bg-slate-900\/70 .text-yellow-400 { color: #facc15; }
+      html.light-mode .bg-slate-900\/70 .text-gray-200 { color: #e2e8f0; }
+      html.light-mode .bg-slate-900\/70 .text-gray-300 { color: #cbd5e1; }
+      html.light-mode .bg-slate-900\/95.text-white { color: #ffffff; }
+      html.light-mode .bg-slate-900\/85 .text-white { color: #ffffff; }
+      html.light-mode .bg-slate-800.text-white { color: #ffffff; }
+      html.light-mode .bg-yellow-400.text-slate-950 { color: #0f172a; }
+      html.light-mode .bg-gradient-to-br.text-slate-950 { color: #0f172a; }
+      html.light-mode .bg-slate-900\/75 .text-gray-200 { color: #e2e8f0; }
+      html.light-mode .bg-slate-900\/75 .text-gray-300 { color: #cbd5e1; }
+
+      /* Neutral dark surfaces -> clean light surfaces */
+      html.light-mode .bg-gray-800 { background-color: #e2e8f0; }
+      html.light-mode .bg-gray-800\/20 { background-color: rgba(226, 232, 240, 0.7); }
+      html.light-mode .bg-gray-800\/50 { background-color: rgba(226, 232, 240, 0.85); }
+      html.light-mode .bg-gray-700 { background-color: #e2e8f0; }
+      html.light-mode .bg-gray-700\/70 { background-color: #e2e8f0; }
+      html.light-mode .bg-gray-700\/80 { background-color: #e2e8f0; }
+      html.light-mode .bg-slate-900\/50 { background-color: rgba(255, 255, 255, 0.92); }
+      html.light-mode .hover\:bg-gray-800:hover { background-color: #e2e8f0; }
+      html.light-mode .hover\:bg-gray-700:hover { background-color: #cbd5e1; }
+      html.light-mode .hover\:bg-gray-600:hover { background-color: #cbd5e1; }
+      html.light-mode .bg-gray-500 { background-color: #94a3b8; }
+
+      /* Neutral borders -> crisp slate borders */
+      html.light-mode .border-gray-700,
+      html.light-mode .border-gray-700\/50,
+      html.light-mode .border-gray-700\/70,
+      html.light-mode .border-gray-600,
+      html.light-mode .border-gray-600\/80,
+      html.light-mode .border-gray-800\/70,
+      html.light-mode .border-gray-900,
+      html.light-mode .border-white\/5,
+      html.light-mode .border-white\/10 {
+        border-color: #cbd5e1;
+      }
+
+      /* Fraction preset buttons on light bottom bar */
+      html.light-mode .bg-gray-700.border-gray-900 {
+        background-color: #e2e8f0;
+        border-color: #94a3b8;
+        color: #0f172a;
+      }
+
+      /* Light mode card shadow polish */
+      html.light-mode .bg-surface {
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      }
+
+      /* Ensure Guía de Usuario button subtitle stays readable */
+      html.light-mode .bg-red-600\/20 {
+        background-color: rgba(220, 38, 38, 0.1);
+      }
+      html.light-mode .bg-red-600\/20 .text-white {
+        color: #991b1b;
+      }
+
+      /* Ensure Sandwich divider line is visible on light background without dimming colored token bars */
+      html.light-mode .bg-white.rounded-full {
+        background-color: #1e293b;
+      }
+      html.light-mode .bg-slate-500 .bg-white.rounded-full,
+      html.light-mode .bg-red-500 .bg-white.rounded-full,
+      html.light-mode .bg-blue-500 .bg-white.rounded-full,
+      html.light-mode .bg-green-500 .bg-white.rounded-full,
+      html.light-mode .bg-yellow-500 .bg-white.rounded-full,
+      html.light-mode .bg-purple-500 .bg-white.rounded-full,
+      html.light-mode .bg-orange-500 .bg-white.rounded-full {
+        background-color: #ffffff;
+      }
+
+      /* Hide scrollbar by default for clean mobile look */
+      ::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+        background: transparent;
+      }
+
+      /* Specific utility to SHOW scrollbar when needed (like in the Tree view) */
+      .scrollbar-visible::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .scrollbar-visible::-webkit-scrollbar-track {
+        background: rgba(30, 41, 59, 0.5);
+        border-radius: 4px;
+        margin: 2px;
+      }
+      html.light-mode .scrollbar-visible::-webkit-scrollbar-track {
+        background: rgba(203, 213, 225, 0.6);
+      }
+      .scrollbar-visible::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.6);
+        border-radius: 4px;
+      }
+      .scrollbar-visible::-webkit-scrollbar-thumb:hover {
+        background: rgba(99, 102, 241, 1);
+      }
+      .scrollbar-visible {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(99, 102, 241, 0.6) rgba(30, 41, 59, 0.5);
+      }
+      html.light-mode .scrollbar-visible {
+        scrollbar-color: rgba(99, 102, 241, 0.7) rgba(203, 213, 225, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
